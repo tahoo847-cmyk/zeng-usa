@@ -2,6 +2,7 @@ import Loader from "@/components/Loader";
 import Nav from "@/components/Nav";
 import Hero from "@/components/hero/Hero";
 import Vision from "@/components/vision/Vision";
+import Brands from "@/components/brands/Brands";
 import Services from "@/components/services/Services";
 import Approach from "@/components/approach/Approach";
 import Industries from "@/components/industries/Industries";
@@ -16,6 +17,7 @@ export default function Home() {
       <main>
         <Hero />
         <Vision />
+        <Brands />
         <Services />
         <Approach />
         <Industries />

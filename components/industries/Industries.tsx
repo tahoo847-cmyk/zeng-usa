@@ -154,7 +154,7 @@ export default function Industries() {
                         alt={PHOTOS[ind.photo].alt}
                         loading="lazy"
                         className={`h-full w-full object-cover transition-[transform,filter] duration-[1200ms] ease-out-expo ${
-                          on ? "scale-100 grayscale-0" : "scale-[1.15] grayscale-[0.7]"
+                          on ? "scale-100 brightness-100" : "scale-[1.15] brightness-[0.8]"
                         }`}
                       />
                     </span>

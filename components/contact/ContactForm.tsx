@@ -2,6 +2,9 @@
 
 import { useId, useRef, useState } from "react";
 
+import { sendInquiry } from "@/lib/inquiry-client";
+import InquiryHoneypot from "@/components/ui/InquiryHoneypot";
+
 type Fields = { name: string; company: string; email: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
 
@@ -26,31 +29,29 @@ const LABELS: Record<keyof Fields, string> = {
   message: "Project Requirements",
 };
 
-/**
- * Inquiry form. No backend is connected yet, so a valid submission shows a
- * clear demo notice — it never claims the message was delivered.
- */
 export default function ContactForm() {
   const uid = useId();
   const [f, setF] = useState<Fields>({ name: "", company: "", email: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof Fields, boolean>>>({});
-  const [status, setStatus] = useState<"idle" | "demo">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "unconfigured">("idle");
+  const pending = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const next = { ...f, [k]: e.target.value };
     setF(next);
     if (touched[k]) setErrors(validate(next));
-    if (status !== "idle") setStatus("idle");
+    if (status !== "idle" && status !== "sending") setStatus("idle");
   };
   const blur = (k: keyof Fields) => () => {
     setTouched((t) => ({ ...t, [k]: true }));
     setErrors(validate(f));
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (pending.current) return;
     const errs = validate(f);
     setErrors(errs);
     setTouched({ name: true, company: true, email: true, message: true });
@@ -60,7 +61,17 @@ export default function ContactForm() {
       setStatus("idle");
       return;
     }
-    setStatus("demo");
+    pending.current = true;
+    setStatus("sending");
+    const { message, ...fields } = f;
+    const result = await sendInquiry({ ...fields, details: message }, e.currentTarget);
+    pending.current = false;
+    setStatus(result);
+    if (result === "sent") {
+      setF({ name: "", company: "", email: "", message: "" });
+      setErrors({});
+      setTouched({});
+    }
   };
 
   const field = (k: keyof Fields, type: "text" | "email" | "textarea", autoComplete: string) => {
@@ -125,8 +136,8 @@ export default function ContactForm() {
         <h3 id={`${uid}-title`} className="text-[20px] font-medium tracking-[-0.02em]">
           Project inquiry
         </h3>
-        <span className="label rounded-full border border-white/15 px-2.5 py-1 text-[9.5px] text-white/60">Demo form</span>
       </div>
+      <InquiryHoneypot />
       <div className="grid gap-5 sm:grid-cols-2">
         {field("name", "text", "name")}
         {field("company", "text", "organization")}
@@ -136,25 +147,26 @@ export default function ContactForm() {
 
       <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-[34ch] text-[12.5px] leading-[1.5] text-white/45">
-          All fields are required. Please use a business email address.
+          All fields are required. ZenG uses the information you provide to respond to your inquiry.
         </p>
         <button
           type="submit"
+          disabled={status === "sending"}
+          aria-busy={status === "sending"}
           className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-full bg-paper px-6 text-[14px] font-medium text-ink"
         >
           <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-signal transition-transform duration-500 ease-out-expo group-hover:scale-y-100" />
-          <span className="relative">Send Inquiry</span>
+          <span className="relative">{status === "sending" ? "Submitting…" : "Send Inquiry"}</span>
         </button>
       </div>
 
       <div role="status" aria-live="polite">
-        {status === "demo" && (
-          <div className="mt-6 rounded-[6px] border border-signal/50 bg-signal/10 p-4 text-[14px] leading-[1.5]">
-            <strong className="font-medium">Demo only — your inquiry was not sent.</strong>{" "}
-            <span className="text-white/75">
-              The form is validated, but inquiry handling is not connected yet. Nothing has been submitted or stored.
-            </span>
-          </div>
+        {(status === "sent" || status === "error" || status === "unconfigured") && (
+          <p className="mt-6 rounded-[6px] border border-signal/50 bg-signal/10 p-4 text-[14px] leading-[1.5]">
+            {status === "sent" && "Thank you. ZenG received your inquiry."}
+            {status === "error" && "Your inquiry could not be submitted. Please try again."}
+            {status === "unconfigured" && "Online inquiry submission is currently unavailable. Your details have not been sent."}
+          </p>
         )}
       </div>
     </form>

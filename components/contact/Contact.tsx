@@ -102,7 +102,7 @@ export default function Contact() {
         <div className="ct-body mt-12 grid gap-12 pb-[10vh] md:mt-16 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-5">
             <p className="ct-fade max-w-[40ch] text-[clamp(16px,1.3vw,19px)] leading-[1.5] text-white/75">
-              Connect with Zeng USA to discuss your AI infrastructure requirements, development opportunities and
+              Connect with ZenG USA to discuss your AI infrastructure requirements, development opportunities and
               potential strategic partnerships.
             </p>
             <div className="ct-fade mt-8 flex flex-wrap items-center gap-3">
@@ -135,7 +135,7 @@ export default function Contact() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={photoSrc("cable", 900, 1125)} alt={PHOTOS.cable.alt} loading="lazy" className="h-full w-full object-cover" />
               </div>
-              <figcaption className="label mt-3 text-[10px] text-white/40">Conceptual photography — not a Zeng USA facility</figcaption>
+              <figcaption className="label mt-3 text-[10px] text-white/40">Conceptual photography — not a ZenG USA facility</figcaption>
             </figure>
           </div>
 

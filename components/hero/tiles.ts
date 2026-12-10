@@ -47,14 +47,12 @@ export type TileSpec =
   | { t: "photo"; photo: PhotoKey }
   | { t: "shape"; shape: ShapeKey; tone: Tone }
   | { t: "word"; word: string; index: string }
-  | { t: "brand" }
   | { t: "spot" }
   | null; // empty cell
 
 const P = (photo: PhotoKey): TileSpec => ({ t: "photo", photo });
 const S = (shape: ShapeKey, tone: Tone): TileSpec => ({ t: "shape", shape, tone });
 const W = (word: string, index: string): TileSpec => ({ t: "word", word, index });
-const B: TileSpec = { t: "brand" };
 const O: TileSpec = { t: "spot" };
 const _ = null;
 
@@ -62,14 +60,14 @@ const _ = null;
 export const DESKTOP: TileSpec[][] = [
   [S("sq", "pale"), P("aisle"), S("triTR", "signal"), _, W("Compute", "01"), P("chip"), S("sq", "graphite"), S("diamond", "signal"), P("hall"), _, S("arch", "steel")],
   [P("rack"), S("circle", "steel"), W("Power", "02"), S("triBL", "slate"), P("board"), O, P("corridor"), S("arch", "pale"), W("Cooling", "03"), S("sq", "soft"), P("aerial")],
-  [S("sq", "slate"), _, P("cable"), S("qbr", "pale"), S("archB", "graphite"), B, W("Network", "04"), P("array"), S("triTL", "steel"), _, S("sq", "graphite")],
+  [S("sq", "slate"), _, P("cable"), S("qbr", "pale"), S("archB", "graphite"), S("qbr", "signal"), W("Network", "04"), P("array"), S("triTL", "steel"), _, S("sq", "graphite")],
 ];
 
 /** Mobile: 6 × 4. */
 export const MOBILE: TileSpec[][] = [
   [P("aisle"), S("sq", "pale"), W("Compute", "01"), S("triTR", "signal"), P("chip"), _],
   [S("circle", "steel"), P("rack"), O, P("board"), W("Power", "02"), S("arch", "slate")],
-  [_, S("sq", "graphite"), P("cable"), B, S("diamond", "signal"), P("hall")],
+  [_, S("sq", "graphite"), P("cable"), S("circle", "soft"), S("diamond", "signal"), P("hall")],
   [W("Cooling", "03"), P("corridor"), S("arch", "pale"), _, S("sq", "soft"), W("Network", "04")],
 ];
 

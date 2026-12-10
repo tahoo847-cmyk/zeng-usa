@@ -1,16 +1,13 @@
-import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Viewport } from "next";
+import { pageMetadata } from "@/app/site-metadata";
+import localFont from "next/font/local";
 import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const geist = localFont({ src: "../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2", weight: "100 900", variable: "--font-geist", display: "swap" });
+const geistMono = localFont({ src: "../node_modules/next/dist/next-devtools/server/font/geist-mono-latin.woff2", weight: "100 900", variable: "--font-geist-mono", display: "swap" });
 
-export const metadata: Metadata = {
-  title: "Zeng USA — AI Data Center & Advanced Computing Infrastructure",
-  description:
-    "Zeng USA develops scalable AI data center and advanced computing infrastructure — compute, power, cooling and networking — across the United States.",
-};
+export const metadata = pageMetadata("/", "ZenG USA — AI Data Center & Advanced Computing Infrastructure", "ZenG USA develops scalable AI data center and advanced computing infrastructure across the United States, spanning compute, power, cooling and networking.");
 
 export const viewport: Viewport = {
   themeColor: "#ecece9",

@@ -1,17 +1,6 @@
 import { PHOTOS, photoSrc } from "@/lib/photos";
+import ZengMark from "@/components/ZengMark";
 import { shapeStyle, TONES, type TileSpec } from "./tiles";
-
-/** Zeng mark — three offset bars, a stylised Z read as stacked rack units. */
-export function Mark({ className = "", accent = "#ff5a1f" }: { className?: string; accent?: string }) {
-  return (
-    <svg viewBox="0 0 22 22" aria-hidden className={className}>
-      <rect x="2" y="3" width="18" height="3.2" fill="currentColor" />
-      <rect x="6.5" y="9.4" width="9" height="3.2" fill={accent} />
-      <rect x="2" y="15.8" width="18" height="3.2" fill="currentColor" />
-      <path d="M17.2 6.2 4.8 15.8" stroke="currentColor" strokeWidth="1.2" />
-    </svg>
-  );
-}
 
 function Face({ spec }: { spec: Exclude<TileSpec, null> }) {
   switch (spec.t) {
@@ -40,18 +29,12 @@ function Face({ spec }: { spec: Exclude<TileSpec, null> }) {
           </span>
         </div>
       );
-    case "brand":
-      return (
-        <div className="tile-face grid place-items-center bg-ink text-paper">
-          <Mark className="h-[38%] w-[38%]" />
-        </div>
-      );
     case "spot":
       return (
         <div className="absolute inset-[3px]">
           {/* Shown only when the shared-element orb isn't running (no JS / reduced motion) */}
-          <div className="spot-static h-full w-full rounded-full bg-signal p-[26%] text-ink">
-            <Mark className="h-full w-full" accent="#fff" />
+          <div className="spot-static h-full w-full rounded-full bg-white shadow-[0_0_0_2px_#ff5a1f,0_14px_40px_-12px_rgba(255,90,31,0.6)] p-[22%]">
+            <ZengMark className="h-full w-full" />
           </div>
         </div>
       );

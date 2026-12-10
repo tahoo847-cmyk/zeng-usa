@@ -5,23 +5,24 @@ import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { scrollToTarget } from "@/components/SmoothScroll";
 import { PHOTO_CREDITS } from "@/lib/photos";
 import { ArrowUpRight } from "@/components/Nav";
-import { Mark } from "@/components/hero/TileGrid";
+import ZengMark from "@/components/ZengMark";
+import SiteLink from "@/components/ui/SiteLink";
 
 const NAV = [
-  { label: "About", href: "#vision" },
-  { label: "Infrastructure", href: "#infrastructure" },
-  { label: "Our Approach", href: "#approach" },
-  { label: "Industries", href: "#industries" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/about" },
+  { label: "Infrastructure", href: "/infrastructure" },
+  { label: "Our Approach", href: "/our-approach" },
+  { label: "Industries", href: "/industries" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const SERVICES = [
-  "AI Data Center Development",
-  "GPU Computing Infrastructure",
-  "High-Performance Computing",
-  "AI & ML Infrastructure",
-  "Power, Cooling & Networking",
-  "Scalable Computing Infrastructure",
+  ["AI Data Center Development", "data-centers"],
+  ["GPU Computing Infrastructure", "gpu-computing"],
+  ["High-Performance Computing", "high-performance-computing"],
+  ["AI & ML Infrastructure", "ai-ml"],
+  ["Power, Cooling & Networking", "critical-systems"],
+  ["Scalable Computing Infrastructure", "scale"],
 ];
 
 export default function Footer() {
@@ -57,11 +58,6 @@ export default function Footer() {
     { scope: root }
   );
 
-  const go = (href: string) => (e: React.MouseEvent) => {
-    e.preventDefault();
-    scrollToTarget(href);
-  };
-
   const link =
     "group inline-flex text-[14.5px] text-white/70 transition-colors hover:text-paper";
 
@@ -71,7 +67,7 @@ export default function Footer() {
         <div className="ft-cols grid gap-10 border-t border-white/15 pt-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
           <div className="ft-col lg:col-span-4">
             <p className="flex items-center gap-2.5">
-              <Mark className="h-6 w-6 text-paper" />
+              <ZengMark className="h-7 w-7" bottom="#ffffff" />
               <span className="text-[17px] font-semibold tracking-[0.02em]">ZENG</span>
               <span className="font-mono text-[10px] tracking-[0.2em] text-white/50">USA</span>
             </p>
@@ -89,12 +85,12 @@ export default function Footer() {
             <ul className="flex flex-col gap-2.5">
               {NAV.map((n) => (
                 <li key={n.label}>
-                  <a href={n.href} onClick={go(n.href)} className={link}>
+                  <SiteLink href={n.href} className={link}>
                     <span className="roll">
                       <span>{n.label}</span>
                       <span aria-hidden>{n.label}</span>
                     </span>
-                  </a>
+                  </SiteLink>
                 </li>
               ))}
             </ul>
@@ -103,14 +99,14 @@ export default function Footer() {
           <div className="ft-col lg:col-span-3">
             <p className="label mb-5 text-[10.5px] text-white/40">Infrastructure</p>
             <ul className="flex flex-col gap-2.5">
-              {SERVICES.map((s) => (
+              {SERVICES.map(([s, anchor]) => (
                 <li key={s}>
-                  <a href="#infrastructure" onClick={go("#infrastructure")} className={link}>
+                  <SiteLink href={`/infrastructure#${anchor}`} className={link}>
                     <span className="roll">
                       <span>{s}</span>
                       <span aria-hidden>{s}</span>
                     </span>
-                  </a>
+                  </SiteLink>
                 </li>
               ))}
             </ul>
@@ -118,9 +114,9 @@ export default function Footer() {
 
           <div className="ft-col lg:col-span-3">
             <p className="label mb-5 text-[10.5px] text-white/40">Business inquiries</p>
-            <a
-              href="#contact"
-              onClick={go("#inquiry")}
+            <SiteLink
+              href="/contact"
+              scrollTarget="#inquiry"
               className="group inline-flex items-center gap-3 text-[clamp(1.3rem,1.8vw,1.8rem)] font-medium tracking-[-0.02em]"
             >
               <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 ease-out-expo group-hover:bg-[length:100%_1px]">
@@ -129,7 +125,7 @@ export default function Footer() {
               <span className="grid h-9 w-9 place-items-center rounded-full bg-signal text-ink transition-transform duration-500 ease-out-expo group-hover:rotate-45">
                 <ArrowUpRight />
               </span>
-            </a>
+            </SiteLink>
             <button
               type="button"
               onClick={() => scrollToTarget(0)}
@@ -150,9 +146,9 @@ export default function Footer() {
         </p>
 
         <div className="mt-8 flex flex-col gap-3 border-t border-white/15 pt-5 text-[12px] text-white/45 md:flex-row md:items-start md:justify-between">
-          <p>© {year} Zeng USA. All rights reserved.</p>
+          <p>© {year} ZenG USA. All rights reserved.</p>
           <p className="max-w-[90ch] md:text-right">
-            Conceptual photography via Unsplash — {PHOTO_CREDITS.join(", ")}. Images do not depict Zeng USA facilities.
+            Conceptual photography via Unsplash — {PHOTO_CREDITS.join(", ")}. Images do not depict ZenG USA facilities.
           </p>
         </div>
       </div>

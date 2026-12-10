@@ -84,7 +84,7 @@ html.lenis, html.lenis body { height: auto; }
   overflow: hidden;
   clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
 }
-.tile-face img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.82) contrast(1.04); transition: transform 0.9s var(--ease-out-expo); }
+.tile-face img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.05); transition: transform 0.9s var(--ease-out-expo); }
 .tile:hover .tile-face img { transform: scale(1.08); }
 
 /* Pre-JS hidden state for intro elements (motion allowed only) */
@@ -101,8 +101,13 @@ html:not(.js-motion) .spot-static { display: block; }
 .orbit-rot { animation: orbit 70s linear infinite; }
 .orbit-counter { animation: orbit 70s linear infinite reverse; }
 @keyframes orbit { to { transform: rotate(360deg); } }
+.orbit-comet, .orbit-comet-rev { transform-origin: 50px 50px; }
+.orbit-comet { animation: orbit 12s linear infinite; }
+.orbit-comet-rev { animation: orbit 18s linear infinite reverse; }
+.orb-ripple { animation: orb-ripple 3.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+@keyframes orb-ripple { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(2.1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .orbit-rot, .orbit-counter { animation: none !important; }
+  .orbit-rot, .orbit-counter, .orbit-comet, .orbit-comet-rev, .orb-ripple { animation: none !important; }
 }
 
 /* ---------- Services: descriptions reveal on hover/focus (pointer devices only) ---------- */

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { scrollToTarget } from "@/components/SmoothScroll";
+import { usePathname } from "next/navigation";
+import SiteLink from "@/components/ui/SiteLink";
 import { whenReady } from "@/lib/anim";
 import Wordmark from "@/components/Wordmark";
 
@@ -10,11 +11,11 @@ type NavItem = { label: string; href?: string };
 
 // Only sections that exist are linked; the rest stay inactive until built.
 const ITEMS: NavItem[] = [
-  { label: "About", href: "#vision" },
-  { label: "Infrastructure", href: "#infrastructure" },
-  { label: "Our Approach", href: "#approach" },
-  { label: "Industries", href: "#industries" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/about" },
+  { label: "Infrastructure", href: "/infrastructure" },
+  { label: "Our Approach", href: "/our-approach" },
+  { label: "Industries", href: "/industries" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Nav() {
@@ -35,26 +36,30 @@ export default function Nav() {
     else window.__lenis?.start();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (open) window.__lenis?.start();
+    };
   }, [open]);
 
   useGSAP(
-    () => {
+    (context) => {
       if (prefersReducedMotion()) {
         gsap.set(".nav-shell", { opacity: 1 });
         return;
       }
-      return whenReady(() =>
+      return whenReady(() => context.add(() =>
         gsap.fromTo(".nav-shell", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "expo.out", delay: 0.2 })
-      );
+      ));
     },
     { scope: ref }
   );
 
-  const go = (href: string) => (e: React.MouseEvent) => {
-    e.preventDefault();
+  // Section links scroll on the homepage and become "/#section" links elsewhere.
+  const onHome = usePathname() === "/";
+  const close = () => {
+    if (open) window.__lenis?.start();
     setOpen(false);
-    scrollToTarget(href);
   };
 
   return (
@@ -68,24 +73,29 @@ export default function Nav() {
           data-intro
           className="nav-shell pointer-events-auto flex h-14 items-center justify-between rounded-full border border-line bg-card/80 pl-5 pr-2 backdrop-blur-xl md:h-[58px] md:pl-6"
         >
-          <a href="#top" onClick={go("#top")} aria-label="Zeng USA — back to top" className="shrink-0">
+          <SiteLink
+            href={onHome ? "#top" : "/"}
+            onNavigate={close}
+            aria-label={onHome ? "ZenG USA — back to top" : "ZenG USA — home"}
+            className="shrink-0"
+          >
             <Wordmark />
-          </a>
+          </SiteLink>
 
           <ul className="hidden items-center gap-0.5 lg:flex">
             {ITEMS.map((item) => (
               <li key={item.label}>
                 {item.href ? (
-                  <a
+                  <SiteLink
                     href={item.href}
-                    onClick={go(item.href)}
+                    onNavigate={close}
                     className="group flex rounded-full px-3.5 py-2 text-[13.5px] text-ink transition-colors hover:bg-ink/[0.05]"
                   >
                     <span className="roll">
                       <span>{item.label}</span>
                       <span aria-hidden>{item.label}</span>
                     </span>
-                  </a>
+                  </SiteLink>
                 ) : (
                   <span
                     aria-disabled="true"
@@ -100,19 +110,19 @@ export default function Nav() {
           </ul>
 
           <div className="flex items-center gap-1.5">
-            <a
-              href="#contact"
-              onClick={go("#contact")}
+            <SiteLink
+              href="/contact"
+              onNavigate={close}
               aria-label="Let's Build"
               className={`group hidden h-10 w-10 place-items-center rounded-full bg-ink text-paper transition-all duration-500 ease-out-expo hover:bg-signal sm:grid ${
                 docked ? "lg:hidden" : ""
               }`}
             >
               <ArrowUpRight className="transition-transform duration-500 ease-out-expo group-hover:rotate-45" />
-            </a>
-            <a
-              href="#contact"
-              onClick={go("#contact")}
+            </SiteLink>
+            <SiteLink
+              href="/contact"
+              onNavigate={close}
               className="group relative hidden h-10 items-center overflow-hidden rounded-full bg-ink px-5 text-[13.5px] font-medium text-paper sm:inline-flex"
             >
               <span
@@ -123,7 +133,7 @@ export default function Nav() {
                 <span>Let&apos;s Build</span>
                 <span aria-hidden>Let&apos;s Build</span>
               </span>
-            </a>
+            </SiteLink>
             <button
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -140,8 +150,8 @@ export default function Nav() {
 
         {/* Mobile / tablet menu */}
         <div
-          id="mobile-menu"
-          className={`pointer-events-auto mt-2 overflow-hidden rounded-[28px] border border-line bg-card/95 backdrop-blur-xl transition-[opacity,transform,visibility] duration-500 ease-out-expo lg:hidden ${
+          id="mobile-menu" data-lenis-prevent
+          className={`pointer-events-auto mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[28px] border border-line bg-card/95 backdrop-blur-xl transition-[opacity,transform,visibility] duration-500 ease-out-expo lg:hidden ${
             open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
           }`}
         >
@@ -149,10 +159,10 @@ export default function Nav() {
             {ITEMS.map((item, i) => (
               <li key={item.label} className="border-b border-line-soft last:border-0">
                 {item.href ? (
-                  <a href={item.href} onClick={go(item.href)} className="flex items-baseline justify-between py-4 text-2xl tracking-[-0.03em]">
+                  <SiteLink href={item.href} onNavigate={close} className="flex items-baseline justify-between py-4 text-2xl tracking-[-0.03em]">
                     {item.label}
                     <span className="label text-mute">0{i + 1}</span>
-                  </a>
+                  </SiteLink>
                 ) : (
                   <span className="flex items-baseline justify-between py-4 text-2xl tracking-[-0.03em] text-ink/35">
                     {item.label}
@@ -163,13 +173,13 @@ export default function Nav() {
             ))}
           </ul>
           <div className="p-3">
-            <a
-              href="#contact"
-              onClick={go("#contact")}
+            <SiteLink
+              href="/contact"
+              onNavigate={close}
               className="flex items-center justify-between rounded-full bg-ink px-6 py-4 text-base font-medium text-paper"
             >
               Let&apos;s Build <ArrowUpRight />
-            </a>
+            </SiteLink>
           </div>
         </div>
       </div>

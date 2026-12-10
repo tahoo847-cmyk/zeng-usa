@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
-import { Mark } from "@/components/hero/TileGrid";
+import ZengMark from "@/components/ZengMark";
 import { TONES, shapeStyle, type ShapeKey, type Tone } from "@/components/hero/tiles";
 
 /* A compact version of the hero grid; the orange orb is the piece that carries over. */
@@ -174,7 +174,7 @@ export default function Loader() {
     <div
       ref={ref}
       role="progressbar"
-      aria-label="Loading Zeng USA"
+      aria-label="Loading ZenG USA"
       aria-valuemin={0}
       aria-valuemax={100}
       className="loader fixed inset-0 z-[100] flex-col items-center justify-center bg-paper text-ink"
@@ -186,8 +186,8 @@ export default function Loader() {
           row.map((cell, c) => (
             <div key={`${r}-${c}`} className="relative h-[var(--c)] w-[var(--c)]">
               {cell === "orb" ? (
-                <div className="ld-orb absolute inset-[3px] grid place-items-center rounded-full bg-signal p-[24%] text-ink">
-                  <Mark className="h-full w-full" accent="#fff" />
+                <div className="ld-orb absolute inset-[3px] grid place-items-center rounded-full bg-white shadow-[0_0_0_2px_#ff5a1f,0_14px_40px_-12px_rgba(255,90,31,0.6)] p-[22%]">
+                  <ZengMark className="h-full w-full" />
                 </div>
               ) : cell ? (
                 <div
