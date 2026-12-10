@@ -7,6 +7,7 @@ import { MaskLines } from "@/components/infrastructure/ui";
 import { Head, revealHead } from "@/components/industries/parts";
 import { INDUSTRIES, REQUIREMENTS } from "./config";
 import { sendInquiry } from "@/lib/inquiry-client";
+import { CONTACT_INFO } from "@/lib/site-map";
 import InquiryHoneypot from "@/components/ui/InquiryHoneypot";
 
 type Fields = { name: string; email: string; company: string; phone: string; industry: string; requirement: string; details: string };
@@ -29,7 +30,7 @@ type Status = "idle" | "sending" | "sent" | "error" | "unconfigured";
 const MESSAGES: Record<Exclude<Status, "idle" | "sending">, string> = {
   sent: "Thank you. Your inquiry has been submitted, and ZenG will use your details to respond.",
   error: "Your inquiry could not be submitted. Please check your connection and try again.",
-  unconfigured: "Online inquiry submission is not yet enabled. Your details have not been sent.",
+  unconfigured: `Online inquiry submission is not yet enabled, so your details have not been sent. Please email ${CONTACT_INFO.email} or call ${CONTACT_INFO.phone}.`,
 };
 
 export default function InquirySection() {

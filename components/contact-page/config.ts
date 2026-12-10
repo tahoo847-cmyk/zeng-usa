@@ -1,9 +1,9 @@
-const phone = process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "";
+import { CONTACT_INFO, phoneHref } from "@/lib/site-map";
 
 export const CONTACT = {
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
-  phone,
-  phoneHref: phone.replace(/[^\d+]/g, ""),
+  email: CONTACT_INFO.email,
+  phone: CONTACT_INFO.phone,
+  phoneHref: phoneHref(CONTACT_INFO.phone).replace("tel:", ""),
 };
 
 export const INDUSTRIES = [

@@ -34,7 +34,7 @@ const ITEMS: { n: string; title: string; text: string; photo: PhotoKey; tag: str
     text: "Cooling and thermal management considerations are critical when planning infrastructure intended to support high-density computing workloads.",
     photo: "cooling",
     tag: "Thermal",
-    layout: "lg:col-span-7 lg:-mt-[6vh]",
+    layout: "lg:col-span-7",
     ratio: "aspect-[16/9]",
     mask: "inset(50% 50% 50% 50%)",
     speed: 4,
@@ -90,7 +90,7 @@ export default function EngineeringConsiderations() {
           </p>
         </div>
 
-        <ul className="mt-16 grid gap-14 md:mt-24 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-20">
+        <ul className="mt-24 grid gap-24 md:mt-32 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-28">
           {ITEMS.map((it) => (
             <li key={it.n} className={`ec2-item ${it.layout}`}>
               <div className="oa-hover group relative">
@@ -100,7 +100,7 @@ export default function EngineeringConsiderations() {
                   </div>
                   <span className="label absolute left-4 top-4 bg-paper px-2 py-1 text-[9.5px] text-ink">{it.tag}</span>
                 </div>
-                <span className="absolute -top-[0.62em] right-3 block overflow-hidden text-[clamp(3.6rem,6vw,6.8rem)] font-medium leading-[1] tracking-[-0.06em] text-signal" aria-hidden>
+                <span className="absolute bottom-full right-3 block translate-y-[0.14em] overflow-hidden text-[clamp(3.2rem,5vw,6.2rem)] font-medium leading-[0.86] tracking-[-0.06em] text-signal" aria-hidden>
                   <span className="ec2-num block">{it.n}</span>
                 </span>
               </div>

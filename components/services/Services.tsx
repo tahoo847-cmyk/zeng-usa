@@ -205,7 +205,7 @@ function ServiceCard({ s, index }: { s: Service; index: number }) {
           <h3
             id={`svc-${index}`}
             className={`max-w-[18ch] font-medium leading-[1.02] tracking-[-0.03em] ${
-              index === 0 ? "text-[clamp(1.7rem,2.6vw,2.7rem)]" : "text-[clamp(1.25rem,1.6vw,1.65rem)]"
+              index === 0 ? "text-[clamp(1.7rem,2.6vw,2.7rem)]" : "text-[clamp(1.1rem,1.6vw,1.65rem)] hyphens-auto [overflow-wrap:break-word]"
             }`}
           >
             {s.title}

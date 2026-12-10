@@ -8,21 +8,12 @@ import { ArrowUpRight } from "@/components/Nav";
 import ZengMark from "@/components/ZengMark";
 import SiteLink from "@/components/ui/SiteLink";
 
-const NAV = [
-  { label: "About", href: "/about" },
-  { label: "Infrastructure", href: "/infrastructure" },
-  { label: "Our Approach", href: "/our-approach" },
-  { label: "Industries", href: "/industries" },
-  { label: "Contact", href: "/contact" },
-];
+import { DC_GROUPS, AI_GROUP, COMPANY_GROUP, CONTACT_INFO, phoneHref } from "@/lib/site-map";
 
-const SERVICES = [
-  ["AI Data Center Development", "data-centers"],
-  ["GPU Computing Infrastructure", "gpu-computing"],
-  ["High-Performance Computing", "high-performance-computing"],
-  ["AI & ML Infrastructure", "ai-ml"],
-  ["Power, Cooling & Networking", "critical-systems"],
-  ["Scalable Computing Infrastructure", "scale"],
+const COLUMNS = [
+  { label: "Data center services", links: DC_GROUPS.flatMap((g) => g.links) },
+  { label: "AI solutions", links: AI_GROUP.links },
+  { label: "Company", links: COMPANY_GROUP.links },
 ];
 
 export default function Footer() {
@@ -65,54 +56,46 @@ export default function Footer() {
     <footer ref={root} className="relative overflow-hidden bg-ink pb-8 text-paper lg:pb-28">
       <div className="mx-auto max-w-[1680px] px-5 md:px-10">
         <div className="ft-cols grid gap-10 border-t border-white/15 pt-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
-          <div className="ft-col lg:col-span-4">
+          <div className="ft-col lg:col-span-3">
             <p className="flex items-center gap-2.5">
               <ZengMark className="h-7 w-7" bottom="#ffffff" />
               <span className="text-[17px] font-semibold tracking-[0.02em]">ZENG</span>
               <span className="font-mono text-[10px] tracking-[0.2em] text-white/50">USA</span>
             </p>
             <p className="mt-5 max-w-[36ch] text-[14.5px] leading-[1.55] text-white/60">
-              An emerging U.S. infrastructure development company focused on AI data centers, GPU computing and the
-              power, cooling and networking systems behind them.
+              An infrastructure delivery partner for AI data centers: racks, cabling, fiber and support, plus applied AI
+              that puts them to work.
             </p>
-            <p className="label mt-6 flex items-center gap-2 text-[10.5px] text-white/50">
-              <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Developing infrastructure across the United States
-            </p>
+            <address className="mt-6 space-y-1.5 text-[14px] not-italic text-white/70">
+              <a href={phoneHref(CONTACT_INFO.phone)} className="block transition-colors hover:text-paper">{CONTACT_INFO.phone}</a>
+              <a href={`mailto:${CONTACT_INFO.email}`} className="block transition-colors hover:text-paper">{CONTACT_INFO.email}</a>
+              <span className="block pt-2 text-white/50">
+                {CONTACT_INFO.address[0]}
+                <br />
+                {CONTACT_INFO.address[1]}
+              </span>
+            </address>
           </div>
 
-          <nav aria-label="Footer" className="ft-col lg:col-span-2 lg:col-start-5">
-            <p className="label mb-5 text-[10.5px] text-white/40">Navigate</p>
-            <ul className="flex flex-col gap-2.5">
-              {NAV.map((n) => (
-                <li key={n.label}>
-                  <SiteLink href={n.href} className={link}>
-                    <span className="roll">
-                      <span>{n.label}</span>
-                      <span aria-hidden>{n.label}</span>
-                    </span>
-                  </SiteLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {COLUMNS.map((c, ci) => (
+            <nav key={c.label} aria-label={c.label} className={`ft-col ${ci === 0 ? "lg:col-span-3" : "lg:col-span-2"}`}>
+              <p className="label mb-5 text-[10.5px] text-white/40">{c.label}</p>
+              <ul className={`grid gap-2.5 ${ci === 0 ? "sm:grid-cols-1" : ""}`}>
+                {c.links.map((n) => (
+                  <li key={n.href}>
+                    <SiteLink href={n.href} className={link}>
+                      <span className="roll">
+                        <span>{n.label}</span>
+                        <span aria-hidden>{n.label}</span>
+                      </span>
+                    </SiteLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
 
-          <div className="ft-col lg:col-span-3">
-            <p className="label mb-5 text-[10.5px] text-white/40">Infrastructure</p>
-            <ul className="flex flex-col gap-2.5">
-              {SERVICES.map(([s, anchor]) => (
-                <li key={s}>
-                  <SiteLink href={`/infrastructure#${anchor}`} className={link}>
-                    <span className="roll">
-                      <span>{s}</span>
-                      <span aria-hidden>{s}</span>
-                    </span>
-                  </SiteLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="ft-col lg:col-span-3">
+          <div className="ft-col md:col-span-2 lg:col-span-2">
             <p className="label mb-5 text-[10.5px] text-white/40">Business inquiries</p>
             <SiteLink
               href="/contact"

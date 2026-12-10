@@ -70,7 +70,7 @@ export default function Brands({ className = "pb-[4vh]" }: { className?: string 
             Brands we&rsquo;ve worked with, <span className="text-signal">at the frontier of AI.</span>
           </h2>
           <p className="br-fade max-w-[42ch] text-[clamp(14px,1.05vw,16px)] leading-[1.5] text-ink/70 lg:col-span-4 lg:col-start-9 lg:pb-1">
-            ZenG USA has delivered work alongside the companies shaping modern compute, cloud and AI.
+            Hardware, cloud and AI platforms our teams work with on client projects.
           </p>
         </div>
 
@@ -97,6 +97,9 @@ export default function Brands({ className = "pb-[4vh]" }: { className?: string 
             </li>
           ))}
         </ul>
+        <p className="br-fade label mt-4 text-[10px] leading-[1.6] text-mute">
+          Names and marks belong to their owners. Listing them does not mean they endorse or partner with ZenG.
+        </p>
       </div>
     </section>
   );

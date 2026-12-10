@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 
 import { sendInquiry } from "@/lib/inquiry-client";
+import { CONTACT_INFO } from "@/lib/site-map";
 import InquiryHoneypot from "@/components/ui/InquiryHoneypot";
 
 type Fields = { name: string; company: string; email: string; message: string };
@@ -165,7 +166,7 @@ export default function ContactForm() {
           <p className="mt-6 rounded-[6px] border border-signal/50 bg-signal/10 p-4 text-[14px] leading-[1.5]">
             {status === "sent" && "Thank you. ZenG received your inquiry."}
             {status === "error" && "Your inquiry could not be submitted. Please try again."}
-            {status === "unconfigured" && "Online inquiry submission is currently unavailable. Your details have not been sent."}
+            {status === "unconfigured" && `Online inquiry submission is currently unavailable, so your details have not been sent. Please email ${CONTACT_INFO.email} or call ${CONTACT_INFO.phone}.`}
           </p>
         )}
       </div>
